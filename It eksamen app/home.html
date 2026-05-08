@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Sport Buddy – Forside</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">Spring til indhold</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <a class="brand-logo-link" href="./home.html" aria-label="Sport Buddy – forsiden">
+          <img src="./logo.png" alt="" class="brand-logo" width="200" height="56" />
+        </a>
+        <div class="brand-text">
+          <span class="brand-tagline">Find sport sammen – enkelt overblik</span>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Hovedmenu">
+        <a class="nav-link" href="./home.html" data-page-link="home">Forside</a>
+        <a class="nav-link" href="./friends.html" data-page-link="friends">Chat</a>
+        <a class="nav-link" href="./sports.html" data-page-link="sports">Find</a>
+        <a class="nav-link" href="./profile.html" data-page-link="profile">Profil</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-pill" id="userPill" aria-live="polite"></div>
+        <button class="btn btn-secondary" id="logoutBtn" type="button">Log ud</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <main id="main" class="app-main" role="main">
+      <div class="page-header">
+        <h1>Forside</h1>
+        <p class="muted">Overblik over kommende aftaler, beskeder og historik.</p>
+      </div>
+
+      <div class="grid-3">
+        <section class="card">
+          <h2>Kommende</h2>
+          <div id="homeUpcoming" class="stack"></div>
+          <div class="row">
+            <button class="btn btn-primary" id="quickPlanBtn" type="button">Opret aftale</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Nye beskeder</h2>
+          <div id="homeMessages" class="stack"></div>
+          <a class="btn btn-secondary" href="./friends.html">Åbn chat</a>
+        </section>
+
+        <section class="card">
+          <h2>Tidligere</h2>
+          <div id="homeHistory" class="stack"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="muted">Demo-app (lokal).</div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

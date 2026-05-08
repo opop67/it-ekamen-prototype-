@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Sport Buddy – Chat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="friends">
+    <a class="skip-link" href="#main">Spring til indhold</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <a class="brand-logo-link" href="./home.html" aria-label="Sport Buddy – forsiden">
+          <img src="./logo.png" alt="" class="brand-logo" width="200" height="56" />
+        </a>
+        <div class="brand-text">
+          <span class="brand-tagline">Find sport sammen – enkelt overblik</span>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Hovedmenu">
+        <a class="nav-link" href="./home.html" data-page-link="home">Forside</a>
+        <a class="nav-link" href="./friends.html" data-page-link="friends">Chat</a>
+        <a class="nav-link" href="./sports.html" data-page-link="sports">Find</a>
+        <a class="nav-link" href="./profile.html" data-page-link="profile">Profil</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-pill" id="userPill" aria-live="polite"></div>
+        <button class="btn btn-secondary" id="logoutBtn" type="button">Log ud</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <main id="main" class="app-main" role="main">
+      <div class="page-header">
+        <h1>Chat</h1>
+        <p class="muted">Find nye, se dine kontakter, og skriv sammen.</p>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Find nye</h2>
+          <div class="filters">
+            <label class="field inline">
+              <span class="field-label">Sport</span>
+              <select id="discoverSport"></select>
+            </label>
+            <label class="field inline">
+              <span class="field-label">Match niveau</span>
+              <select id="discoverLevel"></select>
+            </label>
+          </div>
+          <div id="discoverList" class="stack"></div>
+        </section>
+
+        <section class="card">
+          <div class="row space-between">
+            <h2>Chats</h2>
+            <button class="btn btn-secondary" id="newGroupBtn" type="button">Ny gruppechat</button>
+          </div>
+          <div class="split">
+            <div class="list" aria-label="Chatliste">
+              <div class="list-title">Samtaler</div>
+              <div id="chatList" class="list-items"></div>
+            </div>
+
+            <div class="chat" aria-label="Chatvindue">
+              <div class="chat-header">
+                <div>
+                  <div class="chat-title" id="chatTitle">Vælg en chat</div>
+                  <div class="chat-subtitle" id="chatSubtitle"></div>
+                </div>
+              </div>
+
+              <div class="chat-body" id="chatMessages" role="log" aria-live="polite"></div>
+
+              <form class="chat-compose" id="chatForm">
+                <input
+                  id="chatInput"
+                  type="text"
+                  placeholder="Skriv en besked…"
+                  autocomplete="off"
+                  disabled
+                />
+                <button class="btn btn-primary" type="submit" disabled id="sendBtn">
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Dem du har spillet med</h2>
+          <div id="playedWithList" class="stack"></div>
+        </section>
+        <section class="card">
+          <h2>Dem du har planer med</h2>
+          <div id="plannedWithList" class="stack"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="muted">Demo-app (lokal).</div>
+    </footer>
+
+    <dialog class="modal" id="groupDialog" aria-labelledby="groupDialogTitle">
+      <form method="dialog" class="modal-card" id="groupForm">
+        <h2 id="groupDialogTitle">Ny gruppechat</h2>
+        <p class="muted">Opret en chat og inviter personer.</p>
+
+        <label class="field">
+          <span class="field-label">Navn på gruppe</span>
+          <input id="groupName" type="text" placeholder="Fx Lørdagspadel" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Invitér (vælg flere)</span>
+          <div id="groupInviteList" class="stack"></div>
+        </label>
+
+        <div class="row">
+          <button class="btn btn-secondary" value="cancel" type="button" id="groupCancelBtn">
+            Annuller
+          </button>
+          <button class="btn btn-primary" value="ok" type="submit">Opret</button>
+        </div>
+        <p class="hint" id="groupHint" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Sport Buddy – Log ind</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Spring til indhold</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <a class="brand-logo-link" href="./home.html" aria-label="Sport Buddy – forsiden">
+          <img src="./logo.png" alt="" class="brand-logo" width="200" height="56" />
+        </a>
+        <div class="brand-text">
+          <span class="brand-tagline">Find sport sammen – enkelt overblik</span>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Hovedmenu">
+        <a class="nav-link" href="./index.html" aria-current="page">Login</a>
+        <a class="nav-link" href="./home.html">Forside</a>
+        <a class="nav-link" href="./friends.html">Chat</a>
+        <a class="nav-link" href="./profile.html">Profil</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-pill" id="userPill" aria-live="polite">Ikke logget ind</div>
+        <button class="btn btn-secondary" id="logoutBtn" type="button" disabled>Log ud</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <main id="main" class="app-main" role="main">
+      <section class="view" id="view-login" data-view="login">
+        <div class="layout-two">
+          <div class="card hero">
+            <h1>Velkommen</h1>
+            <p class="lead">
+              Sport Buddy hjælper dig med at finde andre, planlægge aktiviteter og holde
+              styr på chat og aftaler – enkelt og overskueligt.
+            </p>
+            <ul class="checklist">
+              <li>Stor tekst og tydelig navigation</li>
+              <li>Gruppechat til aftaler</li>
+              <li>Niveau-match så det passer bedre</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Log ind</h2>
+            <p class="muted">Demo-login: vælg bare et navn. Data gemmes lokalt på din computer.</p>
+
+            <form id="loginForm" class="form">
+              <label class="field">
+                <span class="field-label">Navn</span>
+                <input
+                  id="loginName"
+                  name="name"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="name"
+                  placeholder="Fx Mette"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Adgangskode</span>
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Valgfrit i demo"
+                />
+              </label>
+
+              <div class="row">
+                <button class="btn btn-primary" type="submit">Log ind</button>
+                <button class="btn btn-secondary" id="seedDemoBtn" type="button">
+                  Indlæs demo-data
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="muted">
+        Demo-app (lokal). Åbn `index.html` i en browser.
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
